@@ -76,6 +76,8 @@ export interface MicrowaveMealRecipe extends PlainObject {
   readonly recipeType?: string | readonly string[];
   /** Frontier */
   readonly resultCount?: number;
+  /** Starlight */
+  readonly deviceType?: string;
 }
 
 export interface ReactionPrototype extends PlainObject {

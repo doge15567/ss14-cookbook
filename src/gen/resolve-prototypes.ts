@@ -127,7 +127,7 @@ const resolveRecipeSubtype = (
   recipe: MicrowaveMealRecipe,
   defaultSubtype: string | undefined
 ): string | readonly string[] | undefined => {
-  const subtype = recipe.recipeType;
+  const subtype = recipe.recipeType ?? recipe.deviceType;
   if (Array.isArray(subtype)) {
     switch (subtype.length) {
       case 0:

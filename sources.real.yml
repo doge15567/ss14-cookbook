@@ -327,3 +327,45 @@ moff:
   ignoreSourcesOf: *ignoredSources
   forceIncludeReagentSources: *reagentSources
   spriteOffsets: *standardSpriteOffsets
+
+starlight:
+  name: "Starlight"
+  description: "MRP station-based fork focused on creating unique mechanics and a pleasant game atmosphere."
+  path: "../cookbook-sources/starlight"
+  repo: "ss14Starlight/space-station-14"
+  methodEntities: *baseMethods
+  mixFillState: beakerlarge4
+  microwaveRecipeTypes: # Reused structure from Frontier, Starlight has a very similar microwave reskin system
+    Microwave:
+      default: true
+      machine: KitchenMicrowave
+      verb: "Microwave"
+      filterSummary: "microwave"
+    Oven:
+      machine: KitchenOven
+      verb: "Bake"
+      filterSummary: "oven"
+    Stove:
+      machine: KitchenStove
+      verb: "Cook"
+      filterSummary: "stove"
+    IceCreamMaker:
+      machine: IceCreamMaker
+      verb: "Cream"
+      filterSummary: "ice-cream-maker"
+  specialDiets:
+    - *reptilianDiet
+    - *mothDiet
+    - organ: OrganAvaliStomach
+      color: "#6C3BAA"
+      hint: "Avali can eat this food."
+      filterName: "Avali-edible"
+      filterSummary: "avali-edible"
+  specialReagents:
+    - *theobromine
+  sortingIdRewrites: *baseRewrites
+  ignoredSpecialRecipes: *ignoredSpecialRecipes
+  ignoredFoodSequenceElements: *ignoredFoodSequenceElements
+  ignoreSourcesOf: *ignoredSources
+  forceIncludeReagentSources: *reagentSources
+  spriteOffsets: *standardSpriteOffsets

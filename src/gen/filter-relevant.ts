@@ -736,6 +736,11 @@ function* traverseConstructionGraph(
   }
 
   for (const edge of startNode.edges) {
+    if (!edge.conditions) {
+      // Starlight moment (exception thrown by starlight fixed with this)
+      continue;
+    }
+
     if (edge.conditions && edge.conditions.length > 0) {
       // Can't currently handle conditions
       continue;
