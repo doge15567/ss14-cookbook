@@ -351,7 +351,7 @@ starlight:
       filterSummary: "stove"
     IceCreamMaker:
       machine: IceCreamMaker
-      verb: "Cream"
+      verb: "Churn"
       filterSummary: "ice-cream-maker"
   specialDiets:
     - *reptilianDiet
@@ -361,6 +361,38 @@ starlight:
       hint: "Avali can eat this food."
       filterName: "Avali-edible"
       filterSummary: "avali-edible"
+  specialReagents:
+    - *theobromine
+  sortingIdRewrites: *baseRewrites
+  ignoredRecipes:
+    - KFFAlternative
+    - KFRAlternative
+  ignoredSpecialRecipes: *ignoredSpecialRecipes
+  ignoredFoodSequenceElements: *ignoredFoodSequenceElements
+  ignoreSourcesOf: *ignoredSources
+  forceIncludeReagentSources: *reagentSources
+  spriteOffsets: *standardSpriteOffsets
+
+trieste:
+  name: "Trieste Port"
+  description: "Moody planet-side fork taking place in an oil rig. Stay classy, Trieste!"
+  path: "../cookbook-sources/trieste"
+  repo: "ss14Starlight/space-station-14"
+  methodEntities:
+    microwave: TP14KitchenOven
+    mix: LargeBeaker
+    cut: KitchenKnife
+    roll: RollingPin
+    heat: KitchenElectricGrill
+    heatMixture: ChemistryHotplate
+    stir: Spoon
+    shake: DrinkShaker
+    construct: ClothingHeadHatChef # general recipes
+    deepFry: TP14KitchenDeepFryer
+  mixFillState: beakerlarge4
+  specialDiets:
+    - *reptilianDiet
+    - *mothDiet
   specialReagents:
     - *theobromine
   sortingIdRewrites: *baseRewrites

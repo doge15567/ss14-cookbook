@@ -6,6 +6,7 @@ import {
   ConstructionGraphId,
   ConstructionGraphMap,
   ConstructionGraphPrototype,
+  DeepFryingRecipe,
   EntityId,
   EntityMap,
   EntityPrototype,
@@ -35,6 +36,7 @@ export interface RawGameData {
   readonly metamorphRecipes: MetamorphRecipeMap;
   readonly foodSequenceElements: FoodSequenceElementMap;
   readonly recipes: readonly MicrowaveMealRecipe[];
+  readonly timedFryRecipe: DeepFryingRecipe[];
   readonly reactions: readonly ReactionPrototype[];
 }
 
@@ -81,6 +83,7 @@ export const readRawGameData = (yamlPaths: string[]): RawGameData => {
   const metamorphRecipes = new Map<MetamorphRecipeId, MetamorphRecipePrototype>();
   const foodSequenceElements = new Map<FoodSequenceElementId, FoodSequenceElementPrototype>();
   const recipes: MicrowaveMealRecipe[] = [];
+  const timedFryRecipe: DeepFryingRecipe[] = []
   const reactions: ReactionPrototype[] = [];
 
   for (const path of yamlPaths) {
@@ -132,6 +135,9 @@ export const readRawGameData = (yamlPaths: string[]): RawGameData => {
         case 'reaction':
           reactions.push(node);
           break;
+        case 'deepFryingRecipe':
+          timedFryRecipe.push(node);
+          break;
       }
     }
   }
@@ -143,6 +149,7 @@ export const readRawGameData = (yamlPaths: string[]): RawGameData => {
     metamorphRecipes,
     foodSequenceElements,
     recipes,
+    timedFryRecipe,
     reactions,
   };
 };

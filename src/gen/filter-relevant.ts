@@ -4,6 +4,7 @@ import { DefaultRecipeGroup, MixerCategoryToStepType } from './constants';
 import { ConstructRecipeBuilder } from './construct-recipe-builder';
 import {
   ConstructionGraphMap,
+  DeepFryingRecipe,
   EntityId,
   FoodSequenceElementId,
   FoodSequenceElementMap,
@@ -70,6 +71,17 @@ export const filterRelevantPrototypes = (
     raw.stacks,
     params.ignoredRecipes
   );
+
+  // Same for trieste deep frying recipies.
+  
+  const fryRecipes = collectDeepFryingRecipe(
+    raw.timedFryRecipe,
+    specialRecipes,
+    usedEntities,
+    raw.stacks,
+    params.ignoredRecipes
+  );
+
 
   // Next, we'll add metamorph recipes. These are the second part of the
   // root set of relevant entities and reagents.
@@ -205,6 +217,37 @@ const collectMicrowaveRecipes = (
         usedReagents.add(id as ReagentId);
       }
     }
+  }
+  return relevantRecipes;
+};
+
+const collectDeepFryingRecipe = (
+  allRecipes: readonly DeepFryingRecipe[],
+  specialRecipes: Map<string, ResolvedSpecialRecipe>,
+  usedEntities: Set<EntityId>,
+  stacks: StackMap,
+  ignoredRecipes: ReadonlySet<string>
+): DeepFryingRecipe[] => {
+  const relevantRecipes = allRecipes.filter(r => !ignoredRecipes.has(r.id));
+  for (const recipe of relevantRecipes) {
+    if (ignoredRecipes.has(recipe.id)) { // reuse ignored recipes
+      continue;
+    }
+    usedEntities.add(recipe.result);
+    usedEntities.add(recipe.ingredient);
+
+    specialRecipes.set(recipe.id, {
+      method: 'deepFry',
+      solidResult: recipe.result,
+      reagentResult: null,
+      solids: {
+        [recipe.ingredient]: 1,
+      },
+      reagents: {},
+      group: DefaultRecipeGroup,
+      time: recipe.time
+    });
+    
   }
   return relevantRecipes;
 };

@@ -8,6 +8,7 @@ export type ProtoId<T extends string> = string & {
 };
 
 export type ConstructionGraphId = ProtoId<'constructionGraph'>;
+export type DeepFryingRecipeId = ProtoId<'deepFryingRecipe'>
 export type EntityId = ProtoId<'entity'>;
 export type FoodSequenceElementId = ProtoId<'foodSequenceElement'>;
 export type MetamorphRecipeId = ProtoId<'metamorphRecipe'>;
@@ -36,6 +37,7 @@ export type StackMap = ReadonlyMap<StackId, StackPrototype>;
 
 export type RelevantPrototype =
   | ConstructionGraphPrototype
+  | DeepFryingRecipe
   | EntityPrototype
   | FoodSequenceElementPrototype
   | MetamorphRecipePrototype
@@ -60,6 +62,16 @@ export interface ReagentPrototype extends PlainObject {
   readonly name: string; // Fluent key :(
   readonly color?: string;
   readonly group?: string;
+}
+/** Trieste / Starlight */
+export interface DeepFryingRecipe extends PlainObject {
+  readonly type: 'deepFryingRecipe';
+  readonly id: DeepFryingRecipeId;
+  readonly name: string;
+  readonly group?: string;
+  readonly time?: number;
+  readonly result: EntityId;
+  readonly ingredient: EntityId;
 }
 
 export interface MicrowaveMealRecipe extends PlainObject {
@@ -216,6 +228,7 @@ const RelevantPrototypeTypes: ReadonlySet<string> = new Set([
   'foodSequenceElement',
   'metamorphRecipe',
   'microwaveMealRecipe',
+  'deepFryingRecipe',
   'reaction',
   'reagent',
   'stack',
