@@ -333,7 +333,17 @@ starlight:
   description: "MRP station-based fork focused on creating unique mechanics and a pleasant game atmosphere."
   path: "../cookbook-sources/starlight"
   repo: "ss14Starlight/space-station-14"
-  methodEntities: *baseMethods
+  methodEntities: 
+    microwave: TP14KitchenOven
+    mix: LargeBeaker
+    cut: KitchenKnife
+    roll: RollingPin
+    heat: KitchenElectricGrill
+    heatMixture: ChemistryHotplate
+    stir: Spoon
+    shake: DrinkShaker
+    construct: ClothingHeadHatChef # general recipes
+    deepFry: TP14KitchenDeepFryer
   mixFillState: beakerlarge4
   microwaveRecipeTypes: # Reused structure from Frontier, Starlight has a very similar microwave reskin system
     Microwave:
