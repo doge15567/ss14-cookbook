@@ -115,8 +115,7 @@ starlight:
   repo: "ss14Starlight/space-station-14"
   default: true
   methodEntities: 
-    methodEntities:
-    microwave: TP14KitchenOven
+    microwave: KitchenMicrowave
     mix: LargeBeaker
     cut: KitchenKnife
     roll: RollingPin
