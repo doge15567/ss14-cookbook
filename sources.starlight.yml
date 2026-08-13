@@ -1,0 +1,184 @@
+base:
+  name: "WizDen"
+  description: "Original, vanilla Space Station 14 à la Wizard's Den."
+  path: "../cookbook-sources/base"
+  repo: "space-wizards/space-station-14"
+  methodEntities: &baseMethods
+    microwave: KitchenMicrowave
+    mix: LargeBeaker
+    cut: KitchenKnife
+    roll: RollingPin
+    heat: KitchenElectricGrill
+    heatMixture: ChemistryHotplate
+    stir: Spoon
+    shake: DrinkShaker
+    construct: ClothingHeadHatChef # general recipes
+    deepFry: null
+  mixFillState: beakerlarge4
+  specialDiets:
+    - &reptilianDiet
+      organ: OrganReptilianStomach
+      color: "#2e6b2e"
+      hint: "Reptilians can eat this food."
+      filterName: "Reptilian-edible"
+      filterSummary: "reptilian-edible"
+    - &mothDiet
+      organ: OrganMothStomach
+      color: "#e3c7aa"
+      hint: "Moths can eat this food."
+      filterName: "Moth-edible"
+      filterSummary: "moth-edible"
+  specialReagents:
+    - &theobromine
+      id: Theobromine
+      color: "#b9643b"
+      hint: "This food contains theobromine, poisonous to some species."
+      filterName: "Contains Theobromine"
+      filterSummary: "theobromine-containing"
+  sortingIdRewrites: &baseRewrites
+    - "rewrites_base.yml"
+  ignoredSpecialRecipes: &ignoredSpecialRecipes
+    # These eggs look indistinguishable from regular FoodEgg, and the recipes
+    # as a result are also seemingly identical. To avoid confusing people with
+    # three identical egg ingredients and three identical boiled egg recipes,
+    # we ignore these recipes altogether.
+    - heat!FoodEggChickenFertilized
+    - heat!FoodEggDuckFertilized
+  ignoredFoodSequenceElements: &ignoredFoodSequenceElements
+    # Ultra-rare botany mutation.
+    - FoodExtradimensionalOrange
+    # MobMouse is included, don't need all the other mice.
+    - MobMouseDead
+    - MobMouse1
+    - MobMouse2
+    - MobMouseCancer
+    - MobMouseAdmeme
+    # Looks identical to FoodRealCapfruit (the one that shoots blanks).
+    - FoodFakeCapfruit
+    # Ew. You can discover these on your own!
+    - OrganDionaBrain
+    - OrganDionaBrainNymph
+    - OrganHumanBrain
+    - SentientSlimeCore
+    - SentientSlimesCore
+    # Impstation. Looks identical to MobBros.
+    - MobBrosPoly
+  ignoreSourcesOf: &ignoredSources
+    # These reagents bloat the list without providing anything especially useful.
+    - Blood
+    - Nutriment
+    - Vitamin
+    - Water
+    # These have sources that are too rare or weird to be meaningful.
+    - Chlorine # blue pumpkin, rare botany mutation
+    - Gold # golden apple, rare botany mutation; trivially obtained from gold
+    - Nothing # borderline meme reagent
+    - Saline # pickle (Frontier); trivially made with salt + water
+    - UncookedAnimalProteins # meatwheat, rare botany mutation; trivially obtained from meat
+    - Wine # holymelon, rare botany mutation; trivially obtained from bar
+  forceIncludeReagentSources: &reagentSources
+    # Eggs can be trivially cracked into raw egg.
+    Egg: [FoodEgg]
+    # Butter can be put into a beaker!
+    Butter: [FoodButter, FoodButterSlice, FoodCannabisButter]
+    THC: [FoodCannabisButter] # lol
+  spriteOffsets: &standardSpriteOffsets
+    # Table-mounted machines are all weirdly high up
+    # microwave has been fixed
+    KitchenElectricGrill: [0, 5]
+    KitchenAssembler: [0, 5]
+    ChemistryHotplate: [0, 5]
+
+    # Same with these two burgers
+    FoodBurgerSuper: [0, 5] # super bite burger
+    FoodBurgerBig: [0, 4] # big bite burger
+
+    # Aloe is weirdly low down
+    FoodAloe: [0, -4]
+    AloeCream: [0, -2]
+
+    # Let's lower the shaker a few pixels too
+    DrinkShaker: [0, 3]
+
+    # Impstation.
+    MobBros: [0, 6]
+    MobFoes: [0, 6]
+    MobSeof: [0, 6]
+    MobSorb: [0, 6]
+    PlushieBros: [0, 6]
+    PlushieSorb: [0, 6]
+
+starlight:
+  name: "Starlight"
+  description: "MRP station-based fork focused on creating unique mechanics and a pleasant game atmosphere."
+  path: "../cookbook-sources/starlight"
+  repo: "ss14Starlight/space-station-14"
+  default: true
+  methodEntities: *baseMethods
+  mixFillState: beakerlarge4
+  microwaveRecipeTypes: # Reused structure from Frontier, Starlight has a very similar microwave reskin system
+    Microwave:
+      default: true
+      machine: KitchenMicrowave
+      verb: "Microwave"
+      filterSummary: "microwave"
+    Oven:
+      machine: KitchenOven
+      verb: "Bake"
+      filterSummary: "oven"
+    Stove:
+      machine: KitchenStove
+      verb: "Cook"
+      filterSummary: "stove"
+    IceCreamMaker:
+      machine: IceCreamMaker
+      verb: "Churn"
+      filterSummary: "ice-cream-maker"
+  specialDiets:
+    - *reptilianDiet
+    - *mothDiet
+    - organ: OrganAvaliStomach
+      color: "#6C3BAA"
+      hint: "Avali can eat this food."
+      filterName: "Avali-edible"
+      filterSummary: "avali-edible"
+  specialReagents:
+    - *theobromine
+  sortingIdRewrites: *baseRewrites
+  ignoredRecipes:
+    - KFFAlternative
+    - KFRAlternative
+  ignoredSpecialRecipes: *ignoredSpecialRecipes
+  ignoredFoodSequenceElements: *ignoredFoodSequenceElements
+  ignoreSourcesOf: *ignoredSources
+  forceIncludeReagentSources: *reagentSources
+  spriteOffsets: *standardSpriteOffsets
+
+trieste:
+  name: "Trieste Port"
+  description: "Moody planet-side fork taking place in an oil rig. Stay classy, Trieste!"
+  path: "../cookbook-sources/trieste"
+  repo: "ss14Starlight/space-station-14"
+  methodEntities:
+    microwave: TP14KitchenOven
+    mix: LargeBeaker
+    cut: KitchenKnife
+    roll: RollingPin
+    heat: KitchenElectricGrill
+    heatMixture: ChemistryHotplate
+    stir: Spoon
+    shake: DrinkShaker
+    construct: ClothingHeadHatChef # general recipes
+    deepFry: TP14KitchenDeepFryer
+  mixFillState: beakerlarge4
+  specialDiets:
+    - *reptilianDiet
+    - *mothDiet
+  specialReagents:
+    - *theobromine
+  sortingIdRewrites: *baseRewrites
+  ignoredSpecialRecipes: *ignoredSpecialRecipes
+  ignoredFoodSequenceElements: *ignoredFoodSequenceElements
+  ignoreSourcesOf: *ignoredSources
+  forceIncludeReagentSources: *reagentSources
+  spriteOffsets: *standardSpriteOffsets

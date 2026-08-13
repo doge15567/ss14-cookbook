@@ -47,19 +47,12 @@ jobs:
           }
 
           clone_fork base        space-wizards/space-station-14 &
-          clone_fork frontier    new-frontiers-14/frontier-station-14 &
-          clone_fork delta-v     DeltaV-Station/Delta-v &
-          clone_fork rmc         RMC-14/RMC-14 &
-          clone_fork floof       Fansana/floofstation1 &
-          clone_fork impstation  impstation/imp-station-14 &
-          clone_fork goobstation Goob-Station/Goob-Station &
-          clone_fork moff        moff-station/moff-station-14 &
           clone_fork starlight   ss14Starlight/space-station-14 Starlight &
           clone_fork trieste     Pixeltheaertist/Trieste-Port-14 &
           wait
 
       - name: Generate sources.yml
-        run: sed 's|../cookbook-sources/|sources/|g' sources.real.yml > sources.yml
+        run: sed 's|../cookbook-sources/|sources/|g' sources.starlight.yml > sources.yml
 
       - name: Create .env
         run: |
