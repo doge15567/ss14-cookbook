@@ -57,6 +57,7 @@ jobs:
       - name: Create .env
         run: |
           printf '%s\n' \
+            'NODE_ENV=development' \
             'COOKBOOK_BASE_PATH=/ss14-cookbook' \
             'COOKBOOK_REPO_URL=https://github.com/doge15567/ss14-cookbook' \
             'COOKBOOK_TRUSTED_HOSTS=' \
