@@ -54,7 +54,7 @@ jobs:
           clone_fork impstation  impstation/imp-station-14 &
           clone_fork goobstation Goob-Station/Goob-Station &
           clone_fork moff        moff-station/moff-station-14 &
-          clone_fork starlight   ss14Starlight/space-station-14 &
+          clone_fork starlight   ss14Starlight/space-station-14 Starlight &
           clone_fork trieste     Pixeltheaertist/Trieste-Port-14 &
           wait
 
