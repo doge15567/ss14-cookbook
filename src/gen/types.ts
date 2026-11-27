@@ -279,19 +279,14 @@ export interface ResolvedReactionRecipe extends ResolvedRecipeBase {
 export type ResolvedSpecialRecipe =
   | ResolvedDeepFryRecipe
   | ResolvedConstructionRecipe
-  | ResolvedTimedDeepFryRecipe
   ;
 
 /** Frontier: Deep-frying recipes */
 export interface ResolvedDeepFryRecipe extends ResolvedRecipeBase {
+  readonly time: number | undefined; // Triste Starlight
   readonly method: 'deepFry';
   readonly solidResult: EntityId;
   readonly reagentResult: null;
-}
-
-/** Trieste / Starlight: Deep-frying recipes */
-export interface ResolvedTimedDeepFryRecipe extends ResolvedDeepFryRecipe {
-  readonly time: number;
 }
 
 export interface ResolvedConstructionRecipe extends ResolvedRecipeBase {

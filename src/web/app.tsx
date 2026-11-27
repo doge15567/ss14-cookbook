@@ -121,6 +121,11 @@ export const App = ({ forks }: Props): ReactElement => {
               {'.'}
             </p>
             <p>
+              Starlight fork maintained by dove15567 ;
+              {' '}
+              ping on discord if update needed @doge15567
+            </p>
+            <p>
               <PrivacyPolicyLink/>
               {' • '}
               <a href={REPO_URL} target='_blank' rel='noopener'>Source code</a>

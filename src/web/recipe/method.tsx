@@ -86,6 +86,14 @@ export const RecipeMethod = memo(({
     case 'deepFry': // Frontier
       text = <span>Deep fry</span>;
       spriteAlt = 'deep fry';
+
+      if (recipe.time !== undefined)
+      {
+        text = <>
+          {text}
+          <span>{recipe.time} sec</span>
+        </>;
+      }
       break;
   }
   return (

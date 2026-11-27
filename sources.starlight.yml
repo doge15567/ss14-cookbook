@@ -145,7 +145,11 @@ starlight:
       verb: "Churn"
       filterSummary: "ice-cream-maker"
   specialDiets:
-    - *reptilianDiet
+    - organ: OrganReptilianStomach
+      color: "#2e6b2e"
+      hint: "Reptilians and Felionoids can eat this food." # Felionoids have OrganReptilianStomach atm
+      filterName: "Reptilian-edible"
+      filterSummary: "reptilian-edible"
     - *mothDiet
     - organ: OrganAvaliStomach
       color: "#6C3BAA"
@@ -153,11 +157,17 @@ starlight:
       filterName: "Avali-edible"
       filterSummary: "avali-edible"
   specialReagents:
-    - *theobromine
+    - id: Theobromine # Actually define what species are affected by natural toxins
+      color: "#b9643b"
+      hint: "This food contains theobromine, poisonous to animals, Vulpkanins, Arachnids, Avali, and Experiments."
+      filterName: "Contains Theobromine"
+      filterSummary: "theobromine-containing"
+    - id: Allicin
+      color: "#f2e9d2"
+      hint: "This food contains allicin, poisonous to animals, Vulpkanins, Arachnids, and Experiments."
+      filterName: "Contains Allicin"
+      filterSummary: "allicin-containing"
   sortingIdRewrites: *baseRewrites
-  ignoredRecipes:
-    - KFFAlternative
-    - KFRAlternative
   ignoredSpecialRecipes: *ignoredSpecialRecipes
   ignoredFoodSequenceElements: *ignoredFoodSequenceElements
   ignoreSourcesOf: *ignoredSources
@@ -168,7 +178,7 @@ trieste:
   name: "Trieste Port"
   description: "Moody planet-side fork taking place in an oil rig. Stay classy, Trieste!"
   path: "../cookbook-sources/trieste"
-  repo: "ss14Starlight/space-station-14"
+  repo: "Pixeltheaertist/Trieste-Port-14"
   methodEntities:
     microwave: TP14KitchenOven
     mix: LargeBeaker

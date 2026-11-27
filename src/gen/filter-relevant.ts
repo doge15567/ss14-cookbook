@@ -565,6 +565,7 @@ const tryAddSpecialRecipes = (
         },
         reagents: {},
         group: DefaultRecipeGroup,
+        time: undefined
       });
       addedAnything = true;
     }
