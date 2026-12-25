@@ -142,7 +142,7 @@ async function main() {
     readFileSync(second.fullPath, {encoding: 'utf8'})
   ) as GameData;
 
-  const diff = calculateDiff(firstData, secondData);
+  const diff = calculateDiff(secondData, firstData);
   printRecipeDiff(diff.recipes);
 };
 main().catch(e => {
