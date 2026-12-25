@@ -2,7 +2,7 @@ import { OneOrMoreEntities } from '../types';
 import { EntitySpawnEntry, Solution } from './components';
 import { DefaultRecipeGroup, MixerCategoryToStepType } from './constants';
 import { ConstructRecipeBuilder } from './construct-recipe-builder';
-import { recipeSolids } from './helpers';
+import { microwaveRecipeResult, recipeSolids } from './helpers';
 import {
   ConstructionGraphMap,
   EntityId,
@@ -195,7 +195,7 @@ const collectMicrowaveRecipes = (
     if (ignoredRecipes.has(recipe.id)) {
       continue;
     }
-    usedEntities.add(recipe.result);
+    usedEntities.add(microwaveRecipeResult(recipe)[0]);
 
     for (const [id] of recipeSolids(recipe, stacks, anyRecipeHasStacks)) {
       usedEntities.add(id);

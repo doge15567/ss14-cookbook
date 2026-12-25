@@ -9,7 +9,11 @@ import {
 } from './constants';
 import { ConstructRecipeBuilder } from './construct-recipe-builder';
 import { PrunedGameData } from './filter-relevant';
-import { readFileTextWithoutTheStupidBOM, recipeSolids } from './helpers';
+import {
+  microwaveRecipeResult,
+  readFileTextWithoutTheStupidBOM,
+  recipeSolids,
+} from './helpers';
 import {
   EntityId,
   MicrowaveMealRecipe,
@@ -58,12 +62,13 @@ export const resolvePrototypes = (
 
   const anyRecipeHasStacks = filtered.recipes.some(r => r.stacks != null);
   for (const recipe of filtered.recipes) {
+    const [result, resultQty] = microwaveRecipeResult(recipe);
     recipes.set(recipe.id, {
       method: 'microwave',
       time: recipe.time ?? DefaultCookTime,
-      solidResult: recipe.result,
+      solidResult: result,
       reagentResult: null,
-      resultQty: recipe.resultCount, // Frontier
+      resultQty, // Frontier
       solids: convertMicrowaveSolids(
         recipe,
         filtered.stacks,

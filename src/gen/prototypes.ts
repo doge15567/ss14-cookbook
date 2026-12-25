@@ -66,7 +66,12 @@ export interface MicrowaveMealRecipe extends PlainObject {
   readonly type: 'microwaveMealRecipe';
   readonly id: MicrowaveMealRecipeId;
   readonly name: string;
-  readonly result: EntityId;
+  /**
+   * Euphoria: the value can be a `string[]`, which *in practice* contains the
+   * same ID repeated some number of times. We verify that they're all the same
+   * and translate it into a `resultCount`.
+   */
+  readonly result: EntityId | readonly EntityId[];
   readonly time?: number;
   /**
    * This field is typed as being keyed by an entity prototype ID, but in

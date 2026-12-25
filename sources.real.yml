@@ -284,6 +284,35 @@ floof:
   forceIncludeReagentSources: *reagentSources
   spriteOffsets: *legacySpriteOffsets
 
+euphoria:
+  name: "Euphoria"
+  description: "Furry-friendly 18+ server. (Hidden unless selected)"
+  hidden: true
+  path: "../cookbook-sources/euphoria"
+  repo: "Euphoria-Station/Panta-Rhei"
+  methodEntities: *baseMethods
+  mixFillState: beakerlarge4
+  microwaveRecipeTypes: *microwaveRecipeTypes
+  specialDiets:
+    # Not *reptilianDiet - Euphoria calls them unathi
+    - organ: OrganReptilianStomach
+      color: "#2e6b2e"
+      hint: "Unathi can eat this food."
+      filterName: "Unathi-edible"
+      filterSummary: "unathi-edible"
+    - *mothDiet
+  specialReagents:
+    - *theobromine
+  sortingIdRewrites:
+    - "rewrites_base.yml"
+    - "rewrites_frontier.yml"
+    - "rewrites_euphoria.yml"
+  ignoredSpecialRecipes: *ignoredSpecialRecipes
+  ignoredFoodSequenceElements: *ignoredFoodSequenceElements
+  ignoreSourcesOf: *ignoredSources
+  forceIncludeReagentSources: *reagentSources
+  spriteOffsets: *standardSpriteOffsets
+
 impstation:
   name: "Impstation"
   description: "Server for fans of RTVS. (Hidden unless selected)"

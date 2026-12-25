@@ -51,6 +51,21 @@ function* parents(
   // Otherwise, nothing
 }
 
+export function microwaveRecipeResult(
+  recipe: MicrowaveMealRecipe
+): [EntityId, number | undefined] {
+  if (typeof recipe.result !== 'string') {
+    // Euphoria
+    // TODO: support different result entity IDs
+    const first = recipe.result[0];
+    if (!recipe.result.every(x => x === first)) {
+      throw new Error(`Recipe ${recipe.id}: result entities are not all the same`);
+    }
+    return [first, recipe.result.length];
+  }
+  return [recipe.result, recipe.resultCount];
+}
+
 export function* recipeSolids(
   recipe: MicrowaveMealRecipe,
   stacks: StackMap,

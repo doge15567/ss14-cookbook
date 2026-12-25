@@ -1,0 +1,12 @@
+# Also uses rewrites_frontier.yml!
+
+# Auto-injector stuff
+CombatMedipen: XMediPenCombat
+WehMedipen: XMediPenWeh # weh
+Stimpack: XMediPenHyperzine # close enough
+
+# Blood packs
+Bloodpack: XBloodPack
+Bloodpack1: XBloodPack1
+Bloodpack5: XBloodPack5
+Bloodpack10: XBloodPack10
