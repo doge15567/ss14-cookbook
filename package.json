@@ -12,8 +12,15 @@
   "bin": {
     "ss14-cookbook-server": "./bin/server.js"
   },
-  "devDependencies": {
+  "dependencies": {
     "@fluent/bundle": "^0.19.1",
+    "glob": "^11.0.3",
+    "jimp": "^1.6.0",
+    "prompts": "^2.4.2",
+    "sharp": "^0.34.5",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
     "@rollup/plugin-commonjs": "^29.0.0",
     "@rollup/plugin-html": "^2.0.0",
     "@rollup/plugin-json": "^6.1.0",
@@ -28,10 +35,8 @@
     "@types/react-dom": "^19.2.2",
     "env-cmd": "^11.0.0",
     "fflate": "^0.8.2",
-    "glob": "^11.0.3",
     "http-server": "^14.1.1",
     "immer": "^10.2.0",
-    "jimp": "^1.6.0",
     "js-base64": "^3.7.8",
     "nanoid": "^5.1.6",
     "postcss-nested": "^7.0.2",
@@ -40,9 +45,7 @@
     "react-router": "^7.9.5",
     "rollup": "^4.52.5",
     "rollup-plugin-postcss": "^4.0.2",
-    "sharp": "^0.34.5",
     "tslib": "^2.6.2",
-    "typescript": "^5.9.3",
-    "yaml": "^2.8.1"
+    "typescript": "^5.9.3"
   }
 }

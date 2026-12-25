@@ -195,4 +195,15 @@ export default [
     plugins,
     external: external(),
   },
+  {
+    input: './src/diff/index.ts',
+    output: {
+      format: 'cjs',
+      exports: 'none',
+      sourcemap: false,
+      file: './bin/recipe-diff.js',
+    },
+    plugins,
+    external: external(),
+  },
 ];
