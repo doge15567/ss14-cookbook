@@ -13,6 +13,7 @@ import {
   microwaveRecipeResult,
   readFileTextWithoutTheStupidBOM,
   recipeSolids,
+  totalSolidResultQty,
 } from './helpers';
 import {
   EntityId,
@@ -68,7 +69,7 @@ export const resolvePrototypes = (
       time: recipe.time ?? DefaultCookTime,
       solidResult: result,
       reagentResult: null,
-      resultQty, // Frontier
+      resultQty: totalSolidResultQty(result, resultQty, allEntities),
       solids: convertMicrowaveSolids(
         recipe,
         filtered.stacks,
@@ -86,7 +87,7 @@ export const resolvePrototypes = (
     recipes.set(id, recipe);
   }
 
-  for (const [id, recipe] of reactionRecipes(filtered.reactions)) {
+  for (const [id, recipe] of reactionRecipes(filtered.reactions, allEntities)) {
     recipes.set(id, recipe);
   }
 
@@ -193,7 +194,8 @@ const convertMicrowaveReagents = (
 };
 
 function* reactionRecipes(
-  reactions: readonly ReactionPrototype[]
+  reactions: readonly ReactionPrototype[],
+  allEntities: ResolvedEntityMap
 ): Generator<[string, ResolvedRecipe]> {
   for (const reaction of reactions) {
     const reagentResult = getReagentResult(reaction);
@@ -226,7 +228,7 @@ function* reactionRecipes(
         }
         recipe.pushStep({ type });
 
-        yield [`${id}:${type}`, recipe.toRecipe()];
+        yield [`${id}:${type}`, recipe.toRecipe(allEntities)];
       }
     } else {
       yield [id, {

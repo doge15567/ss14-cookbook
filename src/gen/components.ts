@@ -27,6 +27,7 @@ export type Component =
   | SolutionManagerComponent
   | SolutionContainerManagerComponent
   | SpriteComponent
+  | StackComponent
   | StomachComponent
   | TagComponent
   | ToolRefinableComponent
@@ -127,6 +128,11 @@ export interface SpriteComponent {
     readonly visible?: boolean;
     readonly color?: string;
   }[];
+}
+
+export interface StackComponent {
+  readonly type: 'Stack';
+  readonly count?: number;
 }
 
 export interface StomachComponent {

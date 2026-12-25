@@ -93,6 +93,11 @@ export interface ResolvedEntity {
    */
   readonly extractable: ResolvedExtractable | null;
   /**
+   * If the entity has a `StackComponent`, contains the stack count. Used in
+   * conjunction with other fields to show when a recipe makes several things.
+   */
+  readonly stackCount: number | null;
+  /**
    * If the entity can start a food sequence, contains the food sequence key
    * and maximum layer count.
    */

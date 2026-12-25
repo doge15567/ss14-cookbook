@@ -84,6 +84,7 @@ const InitialState: ResolvedEntity = {
   solutions: null,
   reagents: new Set(),
   extractable: null,
+  stackCount: null,
   foodSequenceStart: null,
   foodSequenceElement: null,
   sliceableFood: null,
@@ -147,6 +148,11 @@ const beginResolveEntity = (
           break;
         case 'Sprite':
           resolveSprite(draft, comp);
+          break;
+        case 'Stack':
+          if (comp.count != null) {
+            draft.stackCount = comp.count;
+          }
           break;
         case 'Stomach':
           resolveStomach(draft, comp, ent.id);

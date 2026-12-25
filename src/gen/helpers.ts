@@ -7,6 +7,7 @@ import {
   StackId,
   StackMap,
 } from './prototypes';
+import { ResolvedEntityMap } from './types';
 
 /**
  * Synchronously reads a file as a string, assuming its contents are UTF-8,
@@ -64,6 +65,20 @@ export function microwaveRecipeResult(
     return [first, recipe.result.length];
   }
   return [recipe.result, recipe.resultCount];
+}
+
+export function totalSolidResultQty(
+  id: EntityId,
+  declaredQty: number | undefined,
+  allEntities: ResolvedEntityMap
+): number | undefined {
+  const entity = allEntities.get(id)!;
+  const total = (entity.stackCount ?? 1) * (declaredQty ?? 1);
+  if (total === 0) {
+    throw new Error(`Entity ${id}: stack ${entity.stackCount} * ${declaredQty} makes 0`);
+  }
+  // Quantity 1 is the default, so we don't store it.
+  return total > 1 ? total : undefined;
 }
 
 export function* recipeSolids(
