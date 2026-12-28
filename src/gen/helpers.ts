@@ -7,6 +7,7 @@ import {
   StackId,
   StackMap,
 } from './prototypes';
+import { ResolvedEntityMap } from './types';
 
 /**
  * Synchronously reads a file as a string, assuming its contents are UTF-8,
@@ -49,6 +50,35 @@ function* parents(
     }
   }
   // Otherwise, nothing
+}
+
+export function microwaveRecipeResult(
+  recipe: MicrowaveMealRecipe
+): [EntityId, number | undefined] {
+  if (typeof recipe.result !== 'string') {
+    // Euphoria
+    // TODO: support different result entity IDs
+    const first = recipe.result[0];
+    if (!recipe.result.every(x => x === first)) {
+      throw new Error(`Recipe ${recipe.id}: result entities are not all the same`);
+    }
+    return [first, recipe.result.length];
+  }
+  return [recipe.result, recipe.resultCount];
+}
+
+export function totalSolidResultQty(
+  id: EntityId,
+  declaredQty: number | undefined,
+  allEntities: ResolvedEntityMap
+): number | undefined {
+  const entity = allEntities.get(id)!;
+  const total = (entity.stackCount ?? 1) * (declaredQty ?? 1);
+  if (total === 0) {
+    throw new Error(`Entity ${id}: stack ${entity.stackCount} * ${declaredQty} makes 0`);
+  }
+  // Quantity 1 is the default, so we don't store it.
+  return total > 1 ? total : undefined;
 }
 
 export function* recipeSolids(

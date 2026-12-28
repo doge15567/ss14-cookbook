@@ -9,7 +9,12 @@ import {
 } from './constants';
 import { ConstructRecipeBuilder } from './construct-recipe-builder';
 import { PrunedGameData } from './filter-relevant';
-import { readFileTextWithoutTheStupidBOM, recipeSolids } from './helpers';
+import {
+  microwaveRecipeResult,
+  readFileTextWithoutTheStupidBOM,
+  recipeSolids,
+  totalSolidResultQty,
+} from './helpers';
 import {
   EntityId,
   MicrowaveMealRecipe,
@@ -58,12 +63,13 @@ export const resolvePrototypes = (
 
   const anyRecipeHasStacks = filtered.recipes.some(r => r.stacks != null);
   for (const recipe of filtered.recipes) {
+    const [result, resultQty] = microwaveRecipeResult(recipe);
     recipes.set(recipe.id, {
       method: 'microwave',
       time: recipe.time ?? DefaultCookTime,
-      solidResult: recipe.result,
+      solidResult: result,
       reagentResult: null,
-      resultQty: recipe.resultCount, // Frontier
+      resultQty: totalSolidResultQty(result, resultQty, allEntities),
       solids: convertMicrowaveSolids(
         recipe,
         filtered.stacks,
@@ -81,7 +87,7 @@ export const resolvePrototypes = (
     recipes.set(id, recipe);
   }
 
-  for (const [id, recipe] of reactionRecipes(filtered.reactions)) {
+  for (const [id, recipe] of reactionRecipes(filtered.reactions, allEntities)) {
     recipes.set(id, recipe);
   }
 
@@ -188,7 +194,8 @@ const convertMicrowaveReagents = (
 };
 
 function* reactionRecipes(
-  reactions: readonly ReactionPrototype[]
+  reactions: readonly ReactionPrototype[],
+  allEntities: ResolvedEntityMap
 ): Generator<[string, ResolvedRecipe]> {
   for (const reaction of reactions) {
     const reagentResult = getReagentResult(reaction);
@@ -221,7 +228,7 @@ function* reactionRecipes(
         }
         recipe.pushStep({ type });
 
-        yield [`${id}:${type}`, recipe.toRecipe()];
+        yield [`${id}:${type}`, recipe.toRecipe(allEntities)];
       }
     } else {
       yield [id, {

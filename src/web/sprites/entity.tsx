@@ -18,6 +18,7 @@ export const EntitySprite = memo(({ id }: EntitySpriteProps): ReactElement => {
       }}
       role='img'
       aria-label={entity.name}
+      data-entity-id={IS_DEV ? entity.id : undefined}
     />
   );
 });

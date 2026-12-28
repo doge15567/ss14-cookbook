@@ -2,7 +2,7 @@ import { OneOrMoreEntities } from '../types';
 import { EntitySpawnEntry, Solution } from './components';
 import { DefaultRecipeGroup, MixerCategoryToStepType } from './constants';
 import { ConstructRecipeBuilder } from './construct-recipe-builder';
-import { recipeSolids } from './helpers';
+import { microwaveRecipeResult, recipeSolids } from './helpers';
 import {
   ConstructionGraphMap,
   DeepFryingRecipe,
@@ -207,7 +207,7 @@ const collectMicrowaveRecipes = (
     if (ignoredRecipes.has(recipe.id)) {
       continue;
     }
-    usedEntities.add(recipe.result);
+    usedEntities.add(microwaveRecipeResult(recipe)[0]);
 
     for (const [id] of recipeSolids(recipe, stacks, anyRecipeHasStacks)) {
       usedEntities.add(id);
@@ -362,7 +362,7 @@ const addMetamorphRecipes = (
       }
     }
 
-    const finalRecipe = builder.toRecipe();
+    const finalRecipe = builder.toRecipe(allEntities);
     collectRefs(usedEntities, usedReagents, finalRecipe);
 
     const recipeId = `m!${recipe.id}`;
@@ -478,7 +478,7 @@ const tryAddSpecialRecipes = (
         .withResultQty(sliceableFood.count)
         .startWith(entity.id)
         .cut()
-        .toRecipe();
+        .toRecipe(allEntities);
       collectRefs(usedEntities, usedReagents, recipe);
       specialRecipes.set(recipeId, recipe);
       addedAnything = true;
@@ -634,7 +634,7 @@ const tryAddCuttableSpawns = (
             : otherSpawns
         );
       }
-      const recipe = builder.toRecipe();
+      const recipe = builder.toRecipe(allEntities);
       collectRefs(usedEntities, usedReagents, recipe);
       specialRecipes.set(recipeId, recipe);
       addedAnything = true;
@@ -807,14 +807,14 @@ function* traverseConstructionGraph(
         .withSolidResult(target.entity)
         .startWith(entityId)
         .roll()
-        .toRecipe();
+        .toRecipe(allEntities);
     }
     if (step.minTemperature != null && step.maxTemperature == null) {
       yield new ConstructRecipeBuilder()
         .withSolidResult(target.entity)
         .startWith(entityId)
         .heat(step.minTemperature)
-        .toRecipe();
+        .toRecipe(allEntities);
     }
     if (step.tag) {
       const usableEntities = findTargetEntityByTag(step.tag, allEntities);
@@ -823,7 +823,7 @@ function* traverseConstructionGraph(
           .withSolidResult(target.entity)
           .startWith(entityId)
           .addSolid(usableEntities)
-          .toRecipe();
+          .toRecipe(allEntities);
       }
     }
   }

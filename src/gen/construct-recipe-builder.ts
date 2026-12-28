@@ -6,8 +6,9 @@ import {
   SimpleInteractionStep,
 } from '../types';
 import { DefaultRecipeGroup } from './constants';
+import { totalSolidResultQty } from './helpers';
 import { EntityId, ReagentId } from './prototypes';
-import { ResolvedConstructionRecipe } from './types';
+import { ResolvedConstructionRecipe, ResolvedEntityMap } from './types';
 
 // The lack of `amount` field is technically invalid, but for construct recipes
 // in particular, the amount is not used.
@@ -31,10 +32,14 @@ export class ConstructRecipeBuilder {
     this.group = group;
   }
 
-  public toRecipe(): ResolvedConstructionRecipe {
+  public toRecipe(allEntities: ResolvedEntityMap): ResolvedConstructionRecipe {
     if (!this.solidResult && !this.reagentResult) {
       throw new Error(`Recipe has neither solid nor reagent result`);
     }
+
+    const resultQty = this.solidResult
+      ? totalSolidResultQty(this.solidResult, this.resultQty, allEntities)
+      : this.resultQty;
 
     return {
       method: 'construct',
@@ -42,7 +47,7 @@ export class ConstructRecipeBuilder {
       group: this.group,
       solidResult: this.solidResult,
       reagentResult: this.reagentResult,
-      resultQty: this.resultQty,
+      resultQty,
       solids: this.solidIngredients,
       reagents: this.reagentIngredients,
       steps: this.steps,
@@ -96,7 +101,7 @@ export class ConstructRecipeBuilder {
     return this;
   }
 
-  public withResultQty(qty: number): this {
+  public withResultQty(qty: number | undefined): this {
     this.resultQty = qty;
     return this;
   }
