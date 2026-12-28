@@ -151,7 +151,8 @@ starlight:
       filterName: "Reptilian-edible"
       filterSummary: "reptilian-edible"
     - *mothDiet
-    - organ: OrganAvaliStomach
+    - &avaliDiet
+      organ: OrganAvaliStomach
       color: "#6C3BAA"
       hint: "Avali can eat this food."
       filterName: "Avali-edible"
@@ -196,6 +197,55 @@ trieste:
     - *mothDiet
   specialReagents:
     - *theobromine
+  sortingIdRewrites: *baseRewrites
+  ignoredSpecialRecipes: *ignoredSpecialRecipes
+  ignoredFoodSequenceElements: *ignoredFoodSequenceElements
+  ignoreSourcesOf: *ignoredSources
+  forceIncludeReagentSources: *reagentSources
+  spriteOffsets: *standardSpriteOffsets
+
+omu:
+  name: "Omu Station"
+  description: "Goob, but more egg."
+  path: "../cookbook-sources/omu"
+  repo: "ProjectOmu/OmuStation"
+  methodEntities: *baseMethods
+  mixFillState: beakerlarge4
+  specialDiets:
+    - *avaliDiet
+    - organ: OrganReptilianStomach
+      color: "#2e6b2e"
+      hint: "Unathi can eat this food."
+      filterName: "Unathi-edible"
+      filterSummary: "unathi-edible"
+    - *mothDiet
+    - organ: OrganFeroxiStomach
+      color: "#8db9d6"
+      hint: "Feroxi can eat this food."
+      filterName: "Feroxi-edible"
+      filterSummary: "feroxi-edible"
+    - organ: OrganOviniaStomach
+      color: "#ffaaaa"
+      hint: "Ovinia can eat this food."
+      filterName: "Ovinia-edible"
+      filterSummary: "ovinia-edible"
+    - organ: OrganXelthiaStomach
+      color: "#56a2de"
+      hint: "Xelthia can eat this food."
+      filterName: "Xelthia-edible"
+      filterSummary: "xelthia-edible"
+
+  specialReagents:
+    - id: Theobromine # Actually define what species are affected by natural toxins
+      color: "#b9643b"
+      hint: "This food contains theobromine, poisonous to animals, Vulpkanins, Feroxi, Hydrakin, Ovina, Rodentia, and Tajaran." # Arachnids are described to have these alergins but are not actually effected.
+      filterName: "Contains Theobromine"
+      filterSummary: "theobromine-containing"
+    - id: Allicin
+      color: "#f2e9d2"
+      hint: "This food contains allicin, poisonous to animals, Vulpkanins, Feroxi, Hydrakin, Ovina, Rodentia, and Tajaran."
+      filterName: "Contains Allicin"
+      filterSummary: "allicin-containing"
   sortingIdRewrites: *baseRewrites
   ignoredSpecialRecipes: *ignoredSpecialRecipes
   ignoredFoodSequenceElements: *ignoredFoodSequenceElements

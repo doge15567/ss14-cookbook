@@ -155,7 +155,7 @@ const resolveRecipeSubtype = (
 
 const createFluentBundle = (localeDir: string): FluentBundle => {
   const ftlPaths =
-    globSync('*/**/*.ftl', { cwd: localeDir })
+    globSync('*/**/*.ftl', { cwd: localeDir, nodir: true })
       .map(filePath => resolve(localeDir, filePath))
 
   const bundle = new FluentBundle('en-US', {

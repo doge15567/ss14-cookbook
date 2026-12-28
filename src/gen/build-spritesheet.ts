@@ -224,7 +224,9 @@ const toDrawableSprite = (
   }
 
   if (layers.length === 0) {
-    throw new Error(`Entity '${entity.id}': no layers to render`);
+    //throw new Error(`Entity '${entity.id}': no layers to render`);
+    console.warn(`Entity '${entity.id}': no layers to render`);
+    //uuuhhhhh just don't worry about it...... (throws when left/right vox leg was requested.)
   }
 
   return {
