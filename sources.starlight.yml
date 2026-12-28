@@ -213,11 +213,6 @@ omu:
   mixFillState: beakerlarge4
   specialDiets:
     - *avaliDiet
-    - organ: OrganReptilianStomach
-      color: "#2e6b2e"
-      hint: "Unathi can eat this food."
-      filterName: "Unathi-edible"
-      filterSummary: "unathi-edible"
     - *mothDiet
     - organ: OrganFeroxiStomach
       color: "#8db9d6"
@@ -238,12 +233,12 @@ omu:
   specialReagents:
     - id: Theobromine # Actually define what species are affected by natural toxins
       color: "#b9643b"
-      hint: "This food contains theobromine, poisonous to animals, Vulpkanins, Feroxi, Hydrakin, Ovina, Rodentia, and Tajaran." # Arachnids are described to have these alergins but are not actually effected.
+      hint: "This food contains theobromine, poisonous to animals, Unathi, Vulpkanins, Feroxi, Hydrakin, Ovina, Rodentia, and Tajaran." # Arachnids are described to have these alergins but are not actually effected.
       filterName: "Contains Theobromine"
       filterSummary: "theobromine-containing"
     - id: Allicin
       color: "#f2e9d2"
-      hint: "This food contains allicin, poisonous to animals, Vulpkanins, Feroxi, Hydrakin, Ovina, Rodentia, and Tajaran."
+      hint: "This food contains allicin, poisonous to animals, Unathi, Vulpkanins, Feroxi, Hydrakin, Ovina, Rodentia, and Tajaran."
       filterName: "Contains Allicin"
       filterSummary: "allicin-containing"
   sortingIdRewrites: *baseRewrites
