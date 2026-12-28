@@ -21,6 +21,7 @@ export type Component =
   | ExtractableComponent
   | FoodSequenceElementComponent
   | FoodSequenceStartPointComponent
+  | IconComponent
   | ProduceComponent
   | SliceableFoodComponent
   | SolutionComponent
@@ -75,6 +76,12 @@ export interface FoodSequenceStartPointComponent {
   readonly type: 'FoodSequenceStartPoint';
   readonly key?: TagId;
   readonly maxLayers?: number;
+}
+
+export interface IconComponent {
+  readonly type: 'Icon';
+  readonly sprite?: string;
+  readonly state?: string;
 }
 
 export interface ProduceComponent {

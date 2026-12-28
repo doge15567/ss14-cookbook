@@ -7,6 +7,7 @@ import {
   ExtractableComponent,
   FoodSequenceElementComponent,
   FoodSequenceStartPointComponent,
+  IconComponent,
   SliceableFoodComponent,
   Solution,
   SolutionComponent,
@@ -133,6 +134,9 @@ const beginResolveEntity = (
           break;
         case 'FoodSequenceStartPoint':
           resolveFoodSequenceStartPoint(draft, comp);
+          break;
+        case 'Icon':
+          resolveIcon(draft, comp);
           break;
         case 'Produce':
           draft.isProduce = true;
@@ -266,6 +270,18 @@ const resolveFoodSequenceStartPoint = (
     draft.foodSequenceStart.maxLayers = comp.maxLayers;
   }
 };
+
+const resolveIcon = ( //*Starlight: Used on ice cream as they are implemented as drinks and show up as empty without this. */
+  draft: Draft<ResolvedEntity>,
+  comp: IconComponent
+): void => {
+  draft.sprite = {
+    path: comp.sprite ?? null,
+    state: comp.state ?? null,
+    color: null,
+    layers: [],
+  }
+}
 
 const resolveSliceableFood = (
   draft: Draft<ResolvedEntity>,

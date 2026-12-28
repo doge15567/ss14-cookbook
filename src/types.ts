@@ -248,6 +248,7 @@ export type OneOrMoreEntities = string | readonly string[];
 
 /** Frontier: Deep-frying recipes */
 export interface DeepFryRecipe extends RecipeBase {
+  readonly time: number | undefined;
   readonly method: 'deepFry';
   readonly solidResult: string;
   readonly reagentResult: null;

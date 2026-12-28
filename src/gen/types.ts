@@ -283,6 +283,7 @@ export type ResolvedSpecialRecipe =
 
 /** Frontier: Deep-frying recipes */
 export interface ResolvedDeepFryRecipe extends ResolvedRecipeBase {
+  readonly time: number | undefined; // Triste Starlight
   readonly method: 'deepFry';
   readonly solidResult: EntityId;
   readonly reagentResult: null;
