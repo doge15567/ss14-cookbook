@@ -211,6 +211,24 @@ omu:
   repo: "ProjectOmu/OmuStation"
   methodEntities: *baseMethods
   mixFillState: beakerlarge4
+  microwaveRecipeTypes: #from Frontier, in sources.real.yml ; Omu only uses the microwave and medical assembler atm but has all the devices from frontier so :shrug:
+    Microwave:
+      default: true
+      machine: KitchenMicrowave
+      verb: "Microwave"
+      filterSummary: "microwave"
+    Oven:
+      machine: KitchenElectricRange
+      verb: "Bake"
+      filterSummary: "oven"
+    Assembler:
+      machine: KitchenAssembler
+      verb: "Assemble"
+      filterSummary: "food-o-mat"
+    MedicalAssembler:
+      machine: MedicalAssembler
+      verb: "Medical"
+      filterSummary: "medical assembler"
   specialDiets:
     - *avaliDiet
     - *mothDiet

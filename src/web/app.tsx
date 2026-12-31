@@ -121,7 +121,7 @@ export const App = ({ forks }: Props): ReactElement => {
               {'.'}
             </p>
             <p>
-              Starlight fork maintained by dove15567 ;
+              Starlight / Omu fork maintained by dove15567 ;
               {' '}
               ping on discord if update needed @doge15567
             </p>
