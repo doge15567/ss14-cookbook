@@ -21,7 +21,7 @@ import { mapToObject } from './helpers';
 import { EntityId, TagId } from './prototypes';
 import { ResolvedGameData } from './resolve-prototypes';
 import { ResolvedSpecials } from './resolve-specials';
-import { MicrowaveRecipeTypes, ResolvedEntity } from './types';
+import { MicrowaveRecipeTypes, MealRecipeTypes, ResolvedEntity } from './types';
 
 export interface ProcessedGameData {
   readonly id: string;
@@ -36,6 +36,7 @@ export interface ProcessedGameData {
   readonly specials: ResolvedSpecials,
   readonly sprites: SpriteSheetData;
   readonly microwaveRecipeTypes?: MicrowaveRecipeTypes;
+  readonly mealRecipeTypes?: MealRecipeTypes;
   readonly sortingIdRewrites: Record<string, string>;
   readonly repo: string;
   readonly commitHash: string;
@@ -105,6 +106,18 @@ export const saveData = async (
         d.sprites.microwaveRecipeTypes
           ? mapToObject(d.sprites.microwaveRecipeTypes, (sprite, subtype) => {
             const def = d.microwaveRecipeTypes![subtype];
+            return {
+              sprite,
+              verb: def.verb,
+              filterSummary: def.filterSummary,
+            };
+          })
+          : null,
+      mealRecipeTypes:
+        d.mealRecipeTypes &&
+        d.sprites.mealRecipeTypes
+          ? mapToObject(d.sprites.mealRecipeTypes, (sprite, subtype) => {
+            const def = d.mealRecipeTypes![subtype];
             return {
               sprite,
               verb: def.verb,

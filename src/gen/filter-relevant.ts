@@ -13,6 +13,8 @@ import {
   MetamorphRecipeMap,
   MicrowaveMealRecipe,
   MicrowaveMealRecipeId,
+  MealRecipe,
+  MealRecipeId,
   ReactionId,
   ReactionPrototype,
   ReagentId,
@@ -36,7 +38,8 @@ import {
 export interface PrunedGameData {
   readonly entities: ResolvedEntityMap;
   readonly reagents: ReagentMap;
-  readonly recipes: readonly MicrowaveMealRecipe[];
+  readonly microwaveRecipes: readonly MicrowaveMealRecipe[];
+  readonly mealRecipes: readonly MealRecipe[];
   readonly reactions: readonly ReactionPrototype[];
   readonly specialRecipes: ReadonlyMap<string, ResolvedSpecialRecipe>;
   readonly reagentSources: ReadonlyMap<ReagentId, readonly EntityId[]>;
@@ -66,8 +69,8 @@ export const filterRelevantPrototypes = (
   // First, collect microwave recipes. These are part of the "root set":
   // from these, we get an initial set of entities and reagents that are
   // relevant to the cookbook.
-  const recipes = collectMicrowaveRecipes(
-    raw.recipes,
+  const microwaveRecipes = collectMicrowaveRecipes(
+    raw.microwaveRecipes,
     usedEntities,
     usedReagents,
     raw.stacks,
@@ -84,6 +87,13 @@ export const filterRelevantPrototypes = (
     params.ignoredRecipes
   );
 
+  const mealRecipes = collectMealRecipes(
+    raw.mealRecipes,
+    usedEntities,
+    usedReagents,
+    raw.stacks,
+    params.ignoredRecipes
+  );
 
   // Next, we'll add metamorph recipes. These are the second part of the
   // root set of relevant entities and reagents.
@@ -179,7 +189,8 @@ export const filterRelevantPrototypes = (
   return {
     entities,
     reagents,
-    recipes,
+    microwaveRecipes: microwaveRecipes,
+    mealRecipes: mealRecipes,
     reactions: Array.from(reactions.values()),
     specialRecipes,
     reagentSources,
@@ -213,6 +224,38 @@ const collectMicrowaveRecipes = (
       usedEntities.add(id);
     }
 
+    if (recipe.reagents) {
+      for (const id of Object.keys(recipe.reagents)) {
+        usedReagents.add(id as ReagentId);
+      }
+    }
+  }
+  return relevantRecipes;
+};
+
+const collectMealRecipes = (
+  allRecipes: readonly MealRecipe[],
+  usedEntities: Set<EntityId>,
+  usedReagents: Set<ReagentId>,
+  stacks: StackMap,
+  ignoredRecipes: ReadonlySet<string>
+): MealRecipe[] => {
+  const relevantRecipes = allRecipes.filter(r => !ignoredRecipes.has(r.id));
+
+  // If any recipe has a `stacks`, then we must *not* try to resolve solids
+  // as stack IDs. Otherwise, `solids` keys may be stack or entity IDs.
+  const anyRecipeHasStacks = relevantRecipes.some(r => r.stacks != null);
+
+  for (const recipe of relevantRecipes) {
+    if (ignoredRecipes.has(recipe.id)) {
+      continue;
+    }
+
+    usedEntities.add(recipe.result);
+    // for (const [id] of recipeSolids(recipe, stacks, anyRecipeHasStacks)) {
+    //   usedEntities.add(id);
+    // } 
+    // uhhhhhh IDK
     if (recipe.reagents) {
       for (const id of Object.keys(recipe.reagents)) {
         usedReagents.add(id as ReagentId);

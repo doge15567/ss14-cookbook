@@ -15,6 +15,7 @@ import { ProcessedGameData, saveData } from './save-data';
 import {
   MethodEntities,
   MicrowaveRecipeTypes,
+  MealRecipeTypes,
   ResolvedEntity,
   SpecialDiet,
   SpecialReagent,
@@ -33,6 +34,7 @@ interface ForkInfo {
   readonly mixFillState: string;
   /** Frontier */
   readonly microwaveRecipeTypes?: MicrowaveRecipeTypes;
+  readonly mealRecipeTypes?: MealRecipeTypes;
   readonly sortingIdRewrites?: string[];
   readonly ignoredRecipes?: MicrowaveMealRecipeId[];
   readonly ignoredSpecialRecipes?: string[];
@@ -83,7 +85,7 @@ const buildFork = async (id: string, fork: ForkInfo): Promise<ProcessedGameData>
   );
   console.log(
     `Filtered: ${
-      filtered.recipes.length
+      filtered.microwaveRecipes.length
     } recipes, ${
       filtered.entities.size
     } entities, ${
@@ -100,7 +102,8 @@ const buildFork = async (id: string, fork: ForkInfo): Promise<ProcessedGameData>
     entities,
     resolve(fork.path, LocaleSubPath),
     fork.methodEntities,
-    fork.microwaveRecipeTypes
+    fork.microwaveRecipeTypes,
+    fork.mealRecipeTypes,
   );
   console.log(
     `Resolved ${

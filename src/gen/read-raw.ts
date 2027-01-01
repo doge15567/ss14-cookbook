@@ -17,6 +17,7 @@ import {
   MetamorphRecipeMap,
   MetamorphRecipePrototype,
   MicrowaveMealRecipe,
+  MealRecipe,
   ReactionPrototype,
   ReagentId,
   ReagentMap,
@@ -35,7 +36,8 @@ export interface RawGameData {
   readonly constructionGraphs: ConstructionGraphMap;
   readonly metamorphRecipes: MetamorphRecipeMap;
   readonly foodSequenceElements: FoodSequenceElementMap;
-  readonly recipes: readonly MicrowaveMealRecipe[];
+  readonly microwaveRecipes: readonly MicrowaveMealRecipe[];
+  readonly mealRecipes: readonly MealRecipe[];
   readonly timedFryRecipe: DeepFryingRecipe[];
   readonly reactions: readonly ReactionPrototype[];
 }
@@ -82,8 +84,9 @@ export const readRawGameData = (yamlPaths: string[]): RawGameData => {
   const constructionGraphs = new Map<ConstructionGraphId, ConstructionGraphPrototype>();
   const metamorphRecipes = new Map<MetamorphRecipeId, MetamorphRecipePrototype>();
   const foodSequenceElements = new Map<FoodSequenceElementId, FoodSequenceElementPrototype>();
-  const recipes: MicrowaveMealRecipe[] = [];
-  const timedFryRecipe: DeepFryingRecipe[] = []
+  const microwaveRecipes: MicrowaveMealRecipe[] = [];
+  const mealRecipes: MealRecipe[] = [];
+  const timedFryRecipe: DeepFryingRecipe[] = [];
   const reactions: ReactionPrototype[] = [];
 
   for (const path of yamlPaths) {
@@ -130,7 +133,10 @@ export const readRawGameData = (yamlPaths: string[]): RawGameData => {
           metamorphRecipes.set(node.id, node);
           break;
         case 'microwaveMealRecipe':
-          recipes.push(node);
+          microwaveRecipes.push(node);
+          break;
+        case 'mealRecipe':
+          mealRecipes.push(node);
           break;
         case 'reaction':
           reactions.push(node);
@@ -148,7 +154,8 @@ export const readRawGameData = (yamlPaths: string[]): RawGameData => {
     constructionGraphs,
     metamorphRecipes,
     foodSequenceElements,
-    recipes,
+    microwaveRecipes,
+    mealRecipes,
     timedFryRecipe,
     reactions,
   };

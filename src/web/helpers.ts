@@ -13,6 +13,8 @@ export const displayMethod = (recipe: Recipe): DisplayMethod => {
       return recipe.method;
     case 'construct':
       return recipe.mainVerb ?? 'construct';
+    case 'mealRecipe': 
+      return 'construct';// ????
   }
 };
 

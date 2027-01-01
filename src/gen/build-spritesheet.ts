@@ -16,6 +16,9 @@ export interface SpriteSheetData {
   readonly beakerFillPoint: SpritePoint;
   /** Frontier */
   readonly microwaveRecipeTypes?: ReadonlyMap<string, SpritePoint>;
+  /** Goob */
+  readonly mealRecipeTypes?: ReadonlyMap<string, SpritePoint>;
+
   readonly attributions: readonly SpriteAttribution[];
 }
 
@@ -99,6 +102,14 @@ export const buildSpriteSheet = async (
       )
     );
   }
+  let mealRecipeTypes: Map<string, SpritePoint> | undefined;
+  if (resolved.mealRecipeTypeEntities) {
+    mealRecipeTypes = new Map<string, SpritePoint>(
+      Array.from(resolved.mealRecipeTypeEntities, ([subtype, { id }]) =>
+        [subtype, spritePoints.get(entityToSpriteKey.get(id)!)!] as const
+      )
+    );
+  }
 
   return {
     spriteCount,
@@ -107,6 +118,7 @@ export const buildSpriteSheet = async (
     methods,
     beakerFillPoint: spritePoints.get(beakerFillKey)!,
     microwaveRecipeTypes,
+    mealRecipeTypes,
     attributions: spriteCache.getAttributions(),
   };
 };

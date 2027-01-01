@@ -1,6 +1,7 @@
 import {
   ConstructionStep,
   ConstructVerb,
+  OneOrMoreEntities,
   ReagentIngredient,
   Recipe,
 } from '../types';
@@ -22,6 +23,18 @@ export type MicrowaveRecipeTypes = Readonly<Record<string, MicrowaveRecipeTypeDa
 export interface MicrowaveRecipeTypeData {
   readonly default?: boolean;
   readonly machine: EntityId;
+  readonly verb: string;
+  readonly filterSummary: string;
+}
+
+/** Goob Station */
+export type MealRecipeTypes = Readonly<Record<string, MealRecipeTypeData>>;
+
+/** Goob Station */
+export interface MealRecipeTypeData {
+  readonly default?: boolean;
+  readonly method: EntityId;
+  readonly sprite: EntityId;
   readonly verb: string;
   readonly filterSummary: string;
 }
@@ -257,6 +270,15 @@ interface ResolvedRecipeBase {
   readonly solids: Record<EntityId, number>;
   readonly reagents: Record<ReagentId, ReagentIngredient>;
   readonly group: string;
+}
+
+export interface ResolvedMealRecipe extends ResolvedRecipeBase {
+  readonly method: 'mealRecipe';
+  readonly time: number;
+  readonly solidResult: EntityId | null;
+  readonly reagentResult: ReagentId | null;
+  readonly manyReagentResult: ReagentId[];
+  readonly subtype?: string | readonly string[];
 }
 
 export interface ResolvedMicrowaveRecipe extends ResolvedRecipeBase {

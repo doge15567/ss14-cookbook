@@ -13,6 +13,7 @@ export type EntityId = ProtoId<'entity'>;
 export type FoodSequenceElementId = ProtoId<'foodSequenceElement'>;
 export type MetamorphRecipeId = ProtoId<'metamorphRecipe'>;
 export type MicrowaveMealRecipeId = ProtoId<'microwaveMealRecipe'>;
+export type MealRecipeId = ProtoId<'mealRecipe'>;
 export type ReactionId = ProtoId<'reaction'>;
 export type ReagentId = ProtoId<'reagent'>;
 export type StackId = ProtoId<'stack'>;
@@ -42,6 +43,7 @@ export type RelevantPrototype =
   | FoodSequenceElementPrototype
   | MetamorphRecipePrototype
   | MicrowaveMealRecipe
+  | MealRecipe
   | ReactionPrototype
   | ReagentPrototype
   | StackPrototype
@@ -72,6 +74,37 @@ export interface DeepFryingRecipe extends PlainObject {
   readonly time?: number;
   readonly result: EntityId;
   readonly ingredient: EntityId;
+}
+
+export interface MealRecipe extends PlainObject {
+  readonly type: 'mealRecipe';
+  readonly id: MealRecipeId;
+  /**
+   * Euphoria: the value can be a `string[]`, which *in practice* contains the
+   * same ID repeated some number of times. We verify that they're all the same
+   * and translate it into a `resultCount`.
+   */
+  readonly result: EntityId;
+  readonly resultReagents: Record<ReagentId, number>
+  readonly time?: number;
+  /**
+   * This field is typed as being keyed by an entity prototype ID, but in
+   * reality most forks allow a stack prototype ID as the key as well.
+   *
+   * Caveat: if any recipe in the game has a `stacks` field, then this field
+   * always contains an entity prototype ID, and only `stacks` contains stacks.
+   */
+  readonly solids?: Record<EntityId, number>;
+  /**
+   * Solid ingredients matched by stack prototype ID. The cookbook shows the
+   * stack prototype's `spawn` entity as the ingredient.
+   */
+  readonly stacks?: Record<StackId, number>;
+  readonly reagents?: Record<ReagentId, number>;
+  readonly resultCount?: number;
+  readonly group?: string;
+  /** Goob */
+  readonly method?: string;
 }
 
 export interface MicrowaveMealRecipe extends PlainObject {
@@ -244,6 +277,7 @@ const RelevantPrototypeTypes: ReadonlySet<string> = new Set([
   'foodSequenceElement',
   'metamorphRecipe',
   'microwaveMealRecipe',
+  'mealRecipe',
   'deepFryingRecipe',
   'reaction',
   'reagent',

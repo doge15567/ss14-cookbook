@@ -3,6 +3,7 @@ import {
   CookingMethod,
   Entity,
   MicrowaveRecipeType,
+  MealRecipeType,
   Reagent,
   Recipe,
   SpritePoint,
@@ -83,6 +84,9 @@ export interface SearchableRecipeData {
   /** Frontier */
   readonly microwaveRecipeTypes:
     Readonly<Record<string, MicrowaveRecipeType>> | null;
+
+  readonly mealRecipeTypes:
+    Readonly<Record<string, MealRecipeType>> | null;
 
   readonly specialTraits: readonly Trait[];
   /**

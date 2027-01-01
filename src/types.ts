@@ -31,6 +31,8 @@ export interface GameData {
   /** Frontier */
   readonly microwaveRecipeTypes:
     Readonly<Record<string, MicrowaveRecipeType>> | null;
+  readonly mealRecipeTypes:
+    Readonly<Record<string, MealRecipeType>> | null;
   readonly spriteSheet: string;
   /**
    * To get a better default sort order, we rewrite some IDs. This is *only*
@@ -94,6 +96,7 @@ export type CookingMethod =
 
 export type Recipe =
   | MicrowaveRecipe
+  | MealRecipe
   | ReagentRecipe
   | ConstructRecipe
   | DeepFryRecipe
@@ -114,6 +117,18 @@ interface RecipeBase {
   readonly solids: Readonly<Record<string, number>>;
   readonly reagents: Readonly<Record<string, ReagentIngredient>>;
   readonly group: string;
+}
+
+/**
+ * Goob cook system
+ */
+export interface MealRecipe extends RecipeBase {
+  readonly method: 'mealRecipe';
+  /** Cook time, in seconds. */
+  readonly subtype?: string ;
+  readonly time: number;
+  readonly solidResult: string;
+  readonly reagentResult: null;
 }
 
 /**
@@ -264,6 +279,12 @@ export type SpritePoint = readonly [x: number, y: number];
 
 /** Frontier */
 export interface MicrowaveRecipeType {
+  readonly sprite: SpritePoint;
+  readonly verb: string;
+  readonly filterSummary: string;
+}
+export interface MealRecipeType {
+  // readonly method: string;
   readonly sprite: SpritePoint;
   readonly verb: string;
   readonly filterSummary: string;

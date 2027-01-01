@@ -98,6 +98,7 @@ export const GameDataProvider = memo(({
       methodSprites: raw.methodSprites,
       beakerFill: raw.beakerFill,
       microwaveRecipeTypes: raw.microwaveRecipeTypes,
+      mealRecipeTypes: raw.mealRecipeTypes,
 
       specialTraits: raw.specialTraits,
       renderedTraitCache: new Map(),

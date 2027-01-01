@@ -12,7 +12,7 @@ export interface RecipeMethodProps {
 export const RecipeMethod = memo(({
   recipe,
 }: RecipeMethodProps): ReactElement | null => {
-  const { methodSprites, microwaveRecipeTypes } = useGameData();
+  const { methodSprites, microwaveRecipeTypes, mealRecipeTypes } = useGameData();
 
   const method = displayMethod(recipe);
   if (method === null) {
@@ -95,6 +95,22 @@ export const RecipeMethod = memo(({
         </>;
       }
       break;
+    case 'mealRecipe': // Goob
+      spriteAlt = "";
+      text = <></>;
+      if (microwaveRecipeTypes == null) break; // this shouldnt happen. if it does something is FUCKED.
+      if (typeof recipe.subtype === 'string') {
+          if (mealRecipeTypes == null) break; // last strech!!! Bodge time!!!
+          const subtype = mealRecipeTypes[recipe.subtype];
+          text = <>
+            <span>{subtype.verb}</span>
+            {text}
+          </>;
+          sprite = subtype.sprite;
+          spriteAlt = subtype.filterSummary; // good enough
+      }
+      break;
+        
   }
   return (
     <div className='recipe_method'>

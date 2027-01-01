@@ -27,6 +27,7 @@ import { getReagentResult, getSolidResult } from './reaction-helpers';
 import {
   MethodEntities,
   MicrowaveRecipeTypes,
+  MealRecipeTypes,
   ResolvedEntity,
   ResolvedEntityMap,
   ResolvedReagent,
@@ -42,6 +43,9 @@ export interface ResolvedGameData {
   readonly methodEntities: ReadonlyMap<CookingMethod, ResolvedEntity>;
   /** Frontier */
   readonly microwaveRecipeTypeEntities: ReadonlyMap<string, ResolvedEntity> | undefined;
+
+  /** Goob */
+  readonly mealRecipeTypeEntities: ReadonlyMap<string, ResolvedEntity> | undefined;
 }
 
 export const resolvePrototypes = (
@@ -49,7 +53,8 @@ export const resolvePrototypes = (
   allEntities: ResolvedEntityMap,
   localeDir: string,
   methodEntities: MethodEntities,
-  microwaveRecipeTypes: MicrowaveRecipeTypes | undefined
+  microwaveRecipeTypes: MicrowaveRecipeTypes | undefined,
+  mealRecipeTypes: MealRecipeTypes | undefined,
 ): ResolvedGameData => {
   const reagents = new Map<ReagentId, ResolvedReagent>();
   const recipes = new Map<string, ResolvedRecipe>();
@@ -60,9 +65,15 @@ export const resolvePrototypes = (
     Object.entries(microwaveRecipeTypes)
       .find(([k, v]) => v.default)
       ?.[0];
+  const defaultMealRecipeType = mealRecipeTypes &&
+    Object.entries(mealRecipeTypes)
+      .find(([k, v]) => v.default)
+      ?.[0];
 
-  const anyRecipeHasStacks = filtered.recipes.some(r => r.stacks != null);
-  for (const recipe of filtered.recipes) {
+  
+  
+  const anyRecipeHasStacks = filtered.microwaveRecipes.some(r => r.stacks != null);
+  for (const recipe of filtered.microwaveRecipes) {
     const [result, resultQty] = microwaveRecipeResult(recipe);
     recipes.set(recipe.id, {
       method: 'microwave',
@@ -124,6 +135,16 @@ export const resolvePrototypes = (
       );
     }
   }
+  let mealRecipeTypeEntities: Map<string, ResolvedEntity> | undefined;
+  if (mealRecipeTypes) {
+    mealRecipeTypeEntities = new Map<string, ResolvedEntity>();
+    for (const [method, subtypeData] of Object.entries(mealRecipeTypes)) {
+      mealRecipeTypeEntities.set(
+        method,
+        allEntities.get(subtypeData.method)!
+      );
+    }
+  }
 
   return {
     entities: filtered.entities,
@@ -132,6 +153,7 @@ export const resolvePrototypes = (
     reagentSources: filtered.reagentSources,
     methodEntities: resolvedMethodEntities,
     microwaveRecipeTypeEntities,
+    mealRecipeTypeEntities,
   };
 };
 
